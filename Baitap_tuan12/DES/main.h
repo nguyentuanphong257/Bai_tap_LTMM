@@ -21,6 +21,9 @@ uint64_t round_16(uint64_t input, uint64_t k[16]);
 
 //Hàm mã hóa
 uint64_t DES_encrypt(uint64_t plaintext, uint64_t k[16]);
+//Hàm giải mã
+uint64_t DES_decrypt(uint64_t ciphertext, uint64_t k[16]);
+uint64_t Daonguoc_k(uint64_t k[16]);
 
 
 #endif

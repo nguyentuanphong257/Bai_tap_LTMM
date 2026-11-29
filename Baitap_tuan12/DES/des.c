@@ -21,3 +21,13 @@ uint64_t DES_encrypt(uint64_t plaintext, uint64_t k[16])
     uint64_t round_output = round_16(ip_output, k);
     return IP_inverse_function(round_output);
 };
+
+void Daonguoc_k(uint64_t *p)
+{
+    uint64_t tmp;
+    for (int i = 0;i<16;i++){
+        tmp = *(p+i);
+        *(p+i) = *(p+15-i);
+        *(p+15-i) = tmp;
+    }
+};
