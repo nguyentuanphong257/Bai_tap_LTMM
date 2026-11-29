@@ -14,3 +14,10 @@ uint64_t round_16(uint64_t input, uint64_t k[16])
 //Đổi chỗ L và R
     return ((uint64_t)R << 32) | L;
 }
+
+uint64_t DES_encrypt(uint64_t plaintext, uint64_t k[16])
+{
+    uint64_t ip_output = IP_function(plaintext);
+    uint64_t round_output = round_16(ip_output, k);
+    return IP_inverse_function(round_output);
+};

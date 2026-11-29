@@ -19,5 +19,8 @@ uint64_t left_shift(uint64_t input, int s);
 void gen_subkey(uint64_t key, uint64_t k[16]);
 uint64_t round_16(uint64_t input, uint64_t k[16]);
 
+//Hàm mã hóa
+uint64_t DES_encrypt(uint64_t plaintext, uint64_t k[16]);
+
 
 #endif
