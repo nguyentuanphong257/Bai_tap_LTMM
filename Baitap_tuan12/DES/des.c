@@ -31,3 +31,12 @@ void Daonguoc_k(uint64_t *p)
         *(p+15-i) = tmp;
     }
 };
+
+//Hàm giải mã DES
+uint64_t DES_decrypt(uint64_t ciphertext, uint64_t k[16])
+{
+    Daonguoc_k(k);
+    uint64_t ip_output = IP_function(ciphertext);
+    uint64_t round_output = round_16(ip_output, k);
+    return IP_inverse_function(round_output);
+}
