@@ -26,7 +26,7 @@ uint64_t DES_decrypt(uint64_t ciphertext, uint64_t k[16]);
 uint64_t Daonguoc_k(uint64_t k[16]);
 
 //Hàm mã hóa CTR
-void CTR_encrypt(uint8_t *plaintext, uint8_t *ciphertext, uint64_t counter, uint64_t k[16]);
-
+void CTR_encrypt(uint8_t *plaintext, size_t len, uint8_t *ciphertext, uint64_t counter, uint64_t k[16]);
+void CTR_decrypt(uint8_t *ciphertext, size_t len, uint8_t *plaintext, uint64_t counter, uint64_t k[16]);
 
 #endif
