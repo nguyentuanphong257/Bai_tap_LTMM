@@ -25,82 +25,76 @@ uint64_t Nhap_key()
     return key;
 }
 
- //Test vector 1
-    uint64_t plaintext1 = 0x0123456789ABCDEF;
-    uint64_t key1 = 0x133457799BBCDFF1;
-    uint64_t ciphertext1 = 0x85E813540F0AB405;
+ // Test vector 1
+uint8_t plaintext1[] = "Hello DES!";
+uint64_t key1 = 0x133457799BBCDFF1;
+uint64_t counter1 = 0x1234567890ABCDEF;
 
-//Test vector 2
-    uint64_t plaintext2 = 0x0000000000000000;
-    uint64_t key2 = 0x0000000000000000;
-    uint64_t ciphertext2 = 0x8CA64DE9C1B123A7;
+// Test vector 2
+uint8_t plaintext2[] = "ABCDEFGH";
+uint64_t key2 = 0x133457799BBCDFF1;
+uint64_t counter2 = 0x0123456789ABCDEF;
 
-//Test vector 3
-    uint64_t plaintext3 = 0x8787878787878787;
-    uint64_t key3 = 0x0E329232EA6D0D73;
-    uint64_t ciphertext3 = 0x0000000000000000;
+// Test vector 3
+uint8_t plaintext3[] = "CTR mode with DES";
+uint64_t key3 = 0x0E329232EA6D0D73;
+uint64_t counter3 = 0x8787878787878787;
 
 int main(){
     int choice;
+    uint8_t *plaintext;
+    uint64_t key, counter, k[16];
 
-    uint64_t plaintext;
-    uint64_t key;
-    uint64_t expected_ciphertext;
-
-    printf("Chon test vector (1-3):\n");
-    scanf("%d",&choice);
-
+    printf("Chon test vector (1-3): ");
+    if (scanf("%d", &choice) != 1)
+    {
+        return 1;
+    }
     switch (choice)
     {
-        case 1: 
+        case 1:
             plaintext = plaintext1;
             key = key1;
-            expected_ciphertext = ciphertext1;
+            counter = counter1;
             break;
         case 2:
             plaintext = plaintext2;
             key = key2;
-            expected_ciphertext = ciphertext2;
+            counter = counter2;
             break;
         case 3:
             plaintext = plaintext3;
             key = key3;
-            expected_ciphertext = ciphertext3;
+            counter = counter3;
             break;
         default:
             printf("Lua chon khong hop le!\n");
             return 1;
     }
+    size_t len = strlen((char *)plaintext);
+    uint8_t ciphertext[len];
+    uint8_t recovered[len];
 
-    printf("Thong tin test vector:\n");
-    printf("Plaintext = %llX\n",plaintext);
-    printf("Key= %llX\n",key);
-    printf("Expected  = %llX\n",expected_ciphertext);
-    printf("\nPlaintext binary:\n");
-    print_binary64(plaintext);
-
-    uint64_t k[16];
-
-    //Sinh 16 subkey từ key
+    // Sinh 16 subkey
     gen_subkey(key, k);
 
-    //Đi qua hàm hoán vị IP
-    uint64_t IP_output = IP_function(plaintext);
-    printf("IP output binary: ");
-    print_binary64(IP_output);
-     printf("\n");
+    // Mã hóa CTR
+    CTR_encrypt(plaintext, len, ciphertext, counter, k);
 
-    //Đi qua 16 vòng Feistel
-    uint64_t round_output = round_16(IP_output, k);
-    printf("Round 16 output binary: ");
-    print_binary64(round_output);
+    printf("Ciphertext: ");
+    for (size_t i = 0; i < len; i++)
+    {
+        printf("%02X ",ciphertext[i]);
+    }
     printf("\n");
 
-    //Đi qua hàm hoán vị ngược IP^-1
-    uint64_t ciphertext = IP_inverse_function(round_output);
-    printf("Ciphertext: %llx\n", ciphertext);
-    printf("Ciphertext in binary: ");
-    print_binary64(ciphertext);
-
+    // Giải mã CTR
+    CTR_decrypt(ciphertext, len, recovered, counter, k);
+    printf("Plaintext: ");
+    for (size_t i = 0; i < len; i++)
+    {
+        printf("%c", recovered[i]);
+    }
+    printf("\n");
     return 0;
 }
